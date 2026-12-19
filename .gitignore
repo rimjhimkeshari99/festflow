@@ -1,0 +1,20 @@
+# Dependencies & virtual environments
+node_modules/
+backend/.venv/
+.venv/
+
+# Build & cache outputs
+frontend/dist/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local database & env files
+backend/festflow.db
+*.db
+.env
+.env.*
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
