@@ -1,9 +1,13 @@
 import os
+from pathlib import Path
+
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-# Use Neon's DATABASE_URL on Vercel, or a local SQLite file on your computer
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./local.db")
+# Use Neon's DATABASE_URL on hosted environments, or project-local SQLite locally.
+BASE_DIR = Path(__file__).resolve().parent.parent
+DEFAULT_SQLITE_URL = f"sqlite:///{(BASE_DIR / 'festflow.db').as_posix()}"
+DATABASE_URL = os.getenv("DATABASE_URL", "").strip() or DEFAULT_SQLITE_URL
 
 # SQLAlchemy requires 'postgresql://' instead of 'postgres://'
 if DATABASE_URL.startswith("postgres://"):
